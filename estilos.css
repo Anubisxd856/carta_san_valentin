@@ -1,0 +1,152 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  perspective: 1200px;
+}
+
+.envelope {
+  width: 360px;
+  height: 240px;
+  position: relative;
+  cursor: pointer;
+}
+
+.front {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ffccd5;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+  z-index: 3;
+}
+
+.front::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 180px solid transparent;
+  border-right: 180px solid transparent;
+  border-top: 140px solid #ff9aa2;
+  transform-origin: top;
+  transition: transform 1s;
+}
+
+.front::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 180px solid transparent;
+  border-right: 180px solid transparent;
+  border-bottom: 140px solid #ffb3c6;
+}
+
+.heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 55px;
+  animation: pulse 1.4s infinite;
+  filter: drop-shadow(0 0 12px hotpink);
+  z-index: 4;
+}
+
+@keyframes pulse {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.25); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.letter {
+  position: absolute;
+  width: 100%;
+  height: 520px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.letter img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.envelope.open .front {
+  opacity: 0;
+}
+
+.envelope.open .letter {
+  opacity: 1;
+  transform: translateY(-160px);
+}
+
+/* ❤️ Lluvia de corazones */
+.hearts-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 999;
+}
+
+.floating-heart {
+  position: absolute;
+  top: -50px;
+  font-size: 24px;
+  color: rgba(255, 0, 100, 0.8);
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+/* ✨ Mensaje en de la carta cerrada */
+.hint-text {
+  position: absolute;
+  top: -150px;
+  width: 100%;
+  text-align: center;
+  font-size: 25px;
+  font-weight: bold;
+  color: #3200b0;
+  letter-spacing: 1px;
+  z-index: 4;
+  animation: blink 2s infinite;
+  font-family: "Times New Roman", cursive; /*Letra redondeada y amigable */
+}
+
+/* Pequeño efecto llamativo */
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
